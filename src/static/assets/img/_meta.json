@@ -1,0 +1,317 @@
+{
+ "clinic-cabinet": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "clinic-scanner": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "clinic-ct": {
+  "w": 2560,
+  "h": 1707,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "clinic-reception": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "clinic-entrance": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "clinic-team": {
+  "w": 1600,
+  "h": 1461,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "doctor-voloshchak": {
+  "w": 854,
+  "h": 1067,
+  "widths": [
+   480,
+   854
+  ]
+ },
+ "doctor-voloshchak-wide": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   800,
+   1600
+  ]
+ },
+ "doctor-moskalyk": {
+  "w": 1360,
+  "h": 1700,
+  "widths": [
+   480,
+   800
+  ]
+ },
+ "doctor-sytnyk": {
+  "w": 1360,
+  "h": 1700,
+  "widths": [
+   480,
+   800
+  ]
+ },
+ "doctor-tykhon": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   480,
+   800
+  ]
+ },
+ "doctor-yatsyk": {
+  "w": 892,
+  "h": 1115,
+  "widths": [
+   480,
+   800
+  ]
+ },
+ "doctor-pushka": {
+  "w": 587,
+  "h": 734,
+  "widths": [
+   480,
+   587
+  ]
+ },
+ "svc-diagnostyka": {
+  "w": 2560,
+  "h": 1707,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc-diagnostyka-2": {
+  "w": 736,
+  "h": 552,
+  "widths": [
+   640
+  ]
+ },
+ "svc-diagnostyka-3": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "svc-terapiya": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc-terapiya-2": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "svc-ortopediya": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc-ortopediya-2": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "svc-hirurgiya": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc-hirurgiya-2": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "svc-dytyacha": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc-dytyacha-2": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "svc-paradontologiya": {
+  "w": 1472,
+  "h": 1181,
+  "widths": [
+   640,
+   1024,
+   1472
+  ]
+ },
+ "svc-paradontologiya-2": {
+  "w": 736,
+  "h": 736,
+  "widths": [
+   640
+  ]
+ },
+ "svc-endodontiya": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc-endodontiya-2": {
+  "w": 736,
+  "h": 736,
+  "widths": [
+   640
+  ]
+ },
+ "svc-implantacziya": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1024,
+   1600
+  ]
+ },
+ "svc-implantacziya-2": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "svc-ortodontiya": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "svc-ortodontiya-2": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "case-1-before": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "case-1-after": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "case-2-before": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "case-2-after": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "case-3-before": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "case-3-after": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   640,
+   1200
+  ]
+ }
+}

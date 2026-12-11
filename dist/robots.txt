@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /send.php
+Disallow: /storinka-podyaky/
+
+Sitemap: https://dr-voloshchak.com/sitemap.xml
