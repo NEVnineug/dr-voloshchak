@@ -6,7 +6,11 @@ import { site, doctors, founder, advantages, about, steps, priceIntro, services,
 import { icons, sprite } from './icons.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const OUT = join(ROOT, '..', 'dist');
+// Optional preview build (e.g. GitHub Pages under a sub-path):
+//   BASE_PATH=/repo/preview OUT_DIR=preview PREVIEW=1 node src/build.mjs
+const BASE = (process.env.BASE_PATH || '').replace(/\/+$/, '');
+const PREVIEW = process.env.PREVIEW === '1';
+const OUT = join(ROOT, '..', process.env.OUT_DIR || 'dist');
 const STATIC = join(ROOT, 'static');
 const imgMeta = JSON.parse(readFileSync(join(STATIC, 'assets/img/_meta.json'), 'utf8'));
 const YEAR = new Date().getFullYear();
@@ -847,7 +851,21 @@ function notFoundPage() {
 }
 
 // ---------- write ----------
+// Prefix root-absolute URLs (href, src, srcset, …) with BASE for sub-path hosting.
+function withBase(html) {
+  if (!BASE) return html;
+  const fix = (u) => (u.startsWith('/') && !u.startsWith('//') ? BASE + u : u);
+  return html
+    .replace(/\b(href|src|poster|data-src|action)="([^"]*)"/g, (m, a, v) => `${a}="${fix(v)}"`)
+    .replace(/\bsrcset="([^"]*)"/g, (m, v) => `srcset="${v.split(',').map((part) => part.trim().replace(/^\S+/, fix)).join(', ')}"`)
+    .replace(/url\((\/[^/][^)]*)\)/g, (m, v) => `url(${BASE}${v})`);
+}
+
 function write(rel, html) {
+  if (rel.endsWith('.html')) {
+    html = withBase(html);
+    if (PREVIEW) html = html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, nofollow">');
+  }
   const file = join(OUT, rel);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
@@ -864,12 +882,17 @@ function minifyCss(css) {
 
 if (existsSync(OUT)) rmSync(OUT, { recursive: true });
 mkdirSync(OUT, { recursive: true });
-cpSync(STATIC, OUT, { recursive: true, filter: (src) => !src.endsWith('_meta.json') });
+const previewSkip = ['.htaccess', 'send.php', 'config.example.php'];
+cpSync(STATIC, OUT, { recursive: true, filter: (src) => !src.endsWith('_meta.json') && !(PREVIEW && previewSkip.some((f) => src.endsWith(f))) });
+if (BASE) {
+  const mf = join(OUT, 'site.webmanifest');
+  writeFileSync(mf, readFileSync(mf, 'utf8').replace(/"src": "\//g, `"src": "${BASE}/`));
+}
 const css = readFileSync(join(ROOT, 'assets/css/fonts.css'), 'utf8') + '\n' + readFileSync(join(ROOT, 'assets/css/main.css'), 'utf8');
 mkdirSync(join(OUT, 'assets/css'), { recursive: true });
-writeFileSync(join(OUT, 'assets/css/main.css'), minifyCss(css));
+writeFileSync(join(OUT, 'assets/css/main.css'), withBase(minifyCss(css)));
 mkdirSync(join(OUT, 'assets/js'), { recursive: true });
-const js = readFileSync(join(ROOT, 'assets/js/main.js'), 'utf8').replace('__SITE_CONFIG__', JSON.stringify({ gtm: site.gtm, binotel: site.binotel, hosts: site.productionHosts, endpoint: site.formEndpoint, thanks: site.thankYouPath }));
+const js = readFileSync(join(ROOT, 'assets/js/main.js'), 'utf8').replace('__SITE_CONFIG__', JSON.stringify({ gtm: site.gtm, binotel: site.binotel, hosts: site.productionHosts, endpoint: BASE + site.formEndpoint, thanks: BASE + site.thankYouPath, demo: PREVIEW }));
 writeFileSync(join(OUT, 'assets/js/main.js'), js);
 
 write('index.html', home());
@@ -889,4 +912,5 @@ write(
     .join('\n')}\n</urlset>\n`
 );
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /send.php\nDisallow: /storinka-podyaky/\n\nSitemap: ${site.url}/sitemap.xml\n`);
-console.log(`Built ${urls.length + 2} pages into dist/ (v=${ver}); icons: ${Object.keys(icons).length}`);
+if (PREVIEW) writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+console.log(`Built ${urls.length + 2} pages into ${process.env.OUT_DIR || 'dist'}/${BASE ? ` (base ${BASE})` : ''} (v=${ver}); icons: ${Object.keys(icons).length}`);

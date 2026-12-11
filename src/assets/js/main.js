@@ -232,6 +232,12 @@
       fd.set('page_url', location.href);
       Object.entries(attribution).forEach(([k, v]) => fd.set(k, v));
       const service = fd.get('service') || '';
+      if (CFG.demo) {
+        // Static preview (no PHP): show the flow without sending anything.
+        status.innerHTML = 'Це демо-версія сайту: заявка не надсилається. На робочому хостингу вона прийде на пошту клініки.';
+        setTimeout(() => { location.href = CFG.thanks; }, 2200);
+        return;
+      }
       try {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 15000);

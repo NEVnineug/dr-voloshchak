@@ -5,6 +5,7 @@
   "description": "Сайт стоматологічної клініки Dr. Voloshchak (Львів) — статичний генератор без залежностей",
   "scripts": {
     "build": "node src/build.mjs",
-    "serve": "php -S 127.0.0.1:8080 -t dist"
+    "serve": "php -S 127.0.0.1:8080 -t dist",
+    "build:pages": "BASE_PATH=/dr-voloshchak/preview OUT_DIR=preview PREVIEW=1 node src/build.mjs && cp preview/404.html 404.html"
   }
 }
